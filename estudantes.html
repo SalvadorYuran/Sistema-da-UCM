@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estudantes - Docente UCM</title>
+    <link rel="stylesheet" href="docente-style.css" />
+    <script src="docente-script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Dashboard do Docente</h1>
+            <div class="professor-info">
+                <span>Prof. <span id="professor-name">Maria Silva</span></span>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sidebar">
+        <div class="sidebar-content">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="atividades.html" class="nav-item">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Atividades</span>
+            </a>
+            <a href="entrevistas.html" class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Entrevistas</span>
+            </a>
+            <a href="estudantes.html" class="nav-item active">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Estudantes</span>
+            </a>
+            <a href="relatorios.html" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Relatórios</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="estudantes-section" class="content-section active">
+            <div class="section-header">
+                <h2>Acompanhar Estudantes</h2>
+                <button class="btn-secondary" onclick="exportarRelatorio()">📊 Exportar Relatório</button>
+            </div>
+
+            <div class="students-grid" id="grid-estudantes">
+                </div>
+        </section>
+    </main>
+
+    <div id="modal-atividade" class="modal">...</div>
+    <div id="modal-entrevista" class="modal">...</div>
+    <div id="notificacao-docente" class="notificacao"></div>
+
+    <footer>
+        <p>&copy; 2025 Universidade Católica de Moçambique - Dashboard do Docente</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Estudante UCM</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+  <script src="dashboard-sync.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Dashboard do Estudante</h1>
+    <p class="user-info">Bem-vindo, <span id="user-name">Estudante</span>!</p>
+  </header>
+
+  <main>
+    <section class="estatisticas">
+      <div class="quadro">
+        <h2>Atividades Concluídas</h2>
+        <div class="barra-progresso">
+          <div id="atividades-concluidas-barra" class="progresso" style="width: 0%;"></div>
+        </div>
+        <p><span id="atividades-concluidas-num">0%</span> Concluídas</p>
+        <small class="detalhes" id="atividades-concluidas-detalhes">0 de 0 atividades</small>
+      </div>
+
+      <div class="quadro">
+        <h2>Atividades Por Fazer</h2>
+        <div class="barra-progresso">
+          <div id="atividades-pendente-barra" class="progresso" style="width: 0%;"></div>
+        </div>
+        <p><span id="atividades-pendente-num">0%</span> Por Fazer</p>
+        <small class="detalhes" id="atividades-pendente-detalhes">0 de 0 atividades</small>
+      </div>
+
+      <div class="quadro">
+        <h2>Atividades Erradas</h2>
+        <div class="barra-progresso">
+          <div id="atividades-erradas-barra" class="progresso" style="width: 0%;"></div>
+        </div>
+        <p><span id="atividades-erradas-num">0%</span> Erradas</p>
+        <small class="detalhes" id="atividades-erradas-detalhes">0 de 0 atividades</small>
+      </div>
+    </section>
+
+    <section class="status-psicologico">
+      <div class="quadro">
+        <h2>Status Psicológico</h2>
+        <div class="barra-status">
+          <div id="status-psicologico-barra" class="status" style="width: 0%;"></div>
+        </div>
+        <p><span id="status-psicologico-num">0%</span> <span id="status-psicologico-texto">Neutro</span></p>
+        <small class="status-descricao" id="status-descricao">Avalie como se sente hoje</small>
+      </div>
+      <div class="status-controls">
+        <button onclick="avaliarEstado('baixo')" class="btn-status btn-status-baixo">😟 Não muito bem</button>
+        <button onclick="avaliarEstado('medio')" class="btn-status btn-status-medio">😐 Normal</button>
+        <button onclick="avaliarEstado('alto')" class="btn-status btn-status-alto">😊 Muito bem</button>
+      </div>
+    </section>
+
+    <section class="atividades">
+      <h2>Atividades Disponíveis</h2>
+      <div class="atividades-grid">
+        <div class="atividade-card">
+          <h3>Matemática Básica</h3>
+          <p>Exercícios de álgebra e geometria</p>
+          <div class="atividade-info">
+            <span class="dificuldade dificuldade-facil">Fácil</span>
+            <span class="tempo">30 min</span>
+          </div>
+          <button onclick="iniciarAtividade('Matemática Básica', 'facil', 30)" class="btn-atividade">Iniciar Atividade</button>
+        </div>
+        
+        <div class="atividade-card">
+          <h3>Português Avançado</h3>
+          <p>Interpretação de texto e gramática</p>
+          <div class="atividade-info">
+            <span class="dificuldade dificuldade-medio">Médio</span>
+            <span class="tempo">45 min</span>
+          </div>
+          <button onclick="iniciarAtividade('Português Avançado', 'medio', 45)" class="btn-atividade">Iniciar Atividade</button>
+        </div>
+
+        <div class="atividade-card">
+          <h3>Ciências da Computação</h3>
+          <p>Algoritmos e estruturas de dados</p>
+          <div class="atividade-info">
+            <span class="dificuldade dificuldade-dificil">Difícil</span>
+            <span class="tempo">60 min</span>
+          </div>
+          <button onclick="iniciarAtividade('Ciências da Computação', 'dificil', 60)" class="btn-atividade">Iniciar Atividade</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="entrevistas">
+      <h2>Entrevistas Disponíveis</h2>
+      <div class="entrevistas-grid">
+        <div class="entrevista-card">
+          <h3>Avaliação de Bem-estar</h3>
+          <p>Conversa sobre seu estado emocional atual</p>
+          <div class="entrevista-info">
+            <span class="tipo">Psicológica</span>
+            <span class="tempo">20 min</span>
+          </div>
+          <button onclick="iniciarEntrevista('Avaliação de Bem-estar', 'psicologica', 20)" class="btn-entrevista">Iniciar Entrevista</button>
+        </div>
+
+        <div class="entrevista-card">
+          <h3>Orientação Acadêmica</h3>
+          <p>Discussão sobre progresso nos estudos</p>
+          <div class="entrevista-info">
+            <span class="tipo">Acadêmica</span>
+            <span class="tempo">30 min</span>
+          </div>
+          <button onclick="iniciarEntrevista('Orientação Acadêmica', 'academica', 30)" class="btn-entrevista">Iniciar Entrevista</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para Atividades -->
+  <div id="modal-atividade" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharModal('modal-atividade')">&times;</span>
+      <h2 id="modal-atividade-titulo">Título da Atividade</h2>
+      <div id="modal-atividade-conteudo">
+        <p id="modal-atividade-descricao">Descrição da atividade</p>
+        <div class="modal-info">
+          <span id="modal-atividade-dificuldade">Dificuldade</span>
+          <span id="modal-atividade-tempo">Tempo estimado</span>
+        </div>
+        <div class="modal-actions">
+          <button onclick="completarAtividade(true)" class="btn-sucesso">Marcar como Concluída</button>
+          <button onclick="completarAtividade(false)" class="btn-erro">Marcar como Erro</button>
+          <button onclick="fecharModal('modal-atividade')" class="btn-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Entrevistas -->
+  <div id="modal-entrevista" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharModal('modal-entrevista')">&times;</span>
+      <h2 id="modal-entrevista-titulo">Título da Entrevista</h2>
+      <div id="modal-entrevista-conteudo">
+        <p id="modal-entrevista-descricao">Descrição da entrevista</p>
+        <div class="modal-info">
+          <span id="modal-entrevista-tipo">Tipo</span>
+          <span id="modal-entrevista-tempo">Tempo estimado</span>
+        </div>
+        <div class="modal-actions">
+          <button onclick="completarEntrevista()" class="btn-sucesso">Finalizar Entrevista</button>
+          <button onclick="fecharModal('modal-entrevista')" class="btn-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificações -->
+  <div id="notificacao" class="notificacao"></div>
+
+  <footer>
+    <p>&copy; 2025 Universidade Católica de Moçambique</p>
+    <p class="versao">Versão 2.0 - Dashboard Interativo</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Docente UCM</title>
+  <link rel="stylesheet" href="docente-style.css" />
+  <script src="docente-script.js" defer></script>
+  <script src="dashboard-sync.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Dashboard do Docente</h1>
+      <div class="professor-info">
+        <span>Prof. <span id="professor-name">Maria Silva</span></span>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-content">
+      <div class="nav-item active" onclick="mostrarSecao('dashboard')">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="mostrarSecao('atividades')">
+        <span class="nav-icon">📝</span>
+        <span class="nav-text">Atividades</span>
+      </div>
+      <div class="nav-item" onclick="mostrarSecao('entrevistas')">
+        <span class="nav-icon">💬</span>
+        <span class="nav-text">Entrevistas</span>
+      </div>
+      <div class="nav-item" onclick="mostrarSecao('estudantes')">
+        <span class="nav-icon">👥</span>
+        <span class="nav-text">Estudantes</span>
+      </div>
+      <div class="nav-item" onclick="mostrarSecao('relatorios')">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Relatórios</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Dashboard Section -->
+    <section id="dashboard-section" class="content-section active">
+      <div class="section-header">
+        <h2>Visão Geral</h2>
+        <button class="btn-refresh" onclick="atualizarDados()">🔄 Atualizar</button>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👨‍🎓</div>
+          <div class="stat-content">
+            <h3>Total de Estudantes</h3>
+            <p class="stat-number" id="total-estudantes">125</p>
+            <small class="stat-change positive">+5 este mês</small>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-content">
+            <h3>Atividades Cadastradas</h3>
+            <p class="stat-number" id="total-atividades-cadastradas">0</p>
+            <small class="stat-change">Todas as disciplinas</small>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <h3>Atividades Concluídas</h3>
+            <p class="stat-number" id="atividades-concluidas-total">0</p>
+            <small class="stat-change positive">Taxa de conclusão: <span id="taxa-conclusao">0%</span></small>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-content">
+            <h3>Entrevistas Realizadas</h3>
+            <p class="stat-number" id="entrevistas-realizadas">0</p>
+            <small class="stat-change">Este semestre</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Progresso Semanal</h3>
+          <div class="chart-placeholder">
+            <canvas id="progresso-chart" width="400" height="200"></canvas>
+          </div>
+        </div>
+        
+        <div class="chart-card">
+          <h3>Status dos Estudantes</h3>
+          <div class="status-list">
+            <div class="status-item">
+              <span class="status-indicator green"></span>
+              <span>Excelente: <strong id="estudantes-excelente">0</strong></span>
+            </div>
+            <div class="status-item">
+              <span class="status-indicator yellow"></span>
+              <span>Bom: <strong id="estudantes-bom">0</strong></span>
+            </div>
+            <div class="status-item">
+              <span class="status-indicator red"></span>
+              <span>Precisa Atenção: <strong id="estudantes-atencao">0</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atividades Section -->
+    <section id="atividades-section" class="content-section">
+      <div class="section-header">
+        <h2>Gerenciar Atividades</h2>
+        <button class="btn-primary" onclick="abrirModalAtividade()">+ Nova Atividade</button>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filtro-disciplina" onchange="filtrarAtividades()">
+          <option value="todas">Todas as Disciplinas</option>
+          <option value="matematica">Matemática</option>
+          <option value="portugues">Português</option>
+          <option value="computacao">Ciências da Computação</option>
+          <option value="historia">História</option>
+          <option value="ciencias">Ciências</option>
+        </select>
+        
+        <select id="filtro-dificuldade" onchange="filtrarAtividades()">
+          <option value="todas">Todas as Dificuldades</option>
+          <option value="facil">Fácil</option>
+          <option value="medio">Médio</option>
+          <option value="dificil">Difícil</option>
+        </select>
+
+        <input type="text" id="busca-atividade" placeholder="Buscar atividades..." onkeyup="buscarAtividades()">
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Disciplina</th>
+              <th>Dificuldade</th>
+              <th>Tempo (min)</th>
+              <th>Criada em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-atividades">
+            <!-- Atividades serão inseridas aqui via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Entrevistas Section -->
+    <section id="entrevistas-section" class="content-section">
+      <div class="section-header">
+        <h2>Gerenciar Entrevistas</h2>
+        <button class="btn-primary" onclick="abrirModalEntrevista()">+ Nova Pergunta</button>
+      </div>
+
+      <div class="entrevista-types">
+        <div class="type-card" onclick="mostrarPerguntas('psicologica')">
+          <h3>Entrevistas Psicológicas</h3>
+          <p class="type-count"><span id="count-psicologica">0</span> perguntas</p>
+        </div>
+        <div class="type-card" onclick="mostrarPerguntas('academica')">
+          <h3>Entrevistas Acadêmicas</h3>
+          <p class="type-count"><span id="count-academica">0</span> perguntas</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pergunta</th>
+              <th>Tipo</th>
+              <th>Criada em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-entrevistas">
+            <!-- Perguntas serão inseridas aqui via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Estudantes Section -->
+    <section id="estudantes-section" class="content-section">
+      <div class="section-header">
+        <h2>Acompanhar Estudantes</h2>
+        <button class="btn-secondary" onclick="exportarRelatorio()">📊 Exportar Relatório</button>
+      </div>
+
+      <div class="students-grid" id="grid-estudantes">
+        <!-- Estudantes serão inseridos aqui via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Relatórios Section -->
+    <section id="relatorios-section" class="content-section">
+      <div class="section-header">
+        <h2>Relatórios e Análises</h2>
+      </div>
+
+      <div class="reports-grid">
+        <div class="report-card">
+          <h3>Desempenho Geral</h3>
+          <div class="report-metric">
+            <span class="metric-label">Taxa de Sucesso:</span>
+            <span class="metric-value" id="taxa-sucesso">0%</span>
+          </div>
+          <div class="report-metric">
+            <span class="metric-label">Tempo Médio por Atividade:</span>
+            <span class="metric-value" id="tempo-medio">0 min</span>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <h3>Bem-estar dos Estudantes</h3>
+          <div class="wellbeing-chart">
+            <div class="wellbeing-bar">
+              <div class="wellbeing-progress" id="wellbeing-progress" style="width: 0%"></div>
+            </div>
+            <p>Status médio: <span id="status-medio">Neutro</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Atividade -->
+  <div id="modal-atividade" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-atividade-titulo">Nova Atividade</h3>
+        <span class="close" onclick="fecharModal('modal-atividade')">&times;</span>
+      </div>
+      <form id="form-atividade" onsubmit="salvarAtividade(event)">
+        <div class="form-group">
+          <label for="atividade-titulo">Título da Atividade:</label>
+          <input type="text" id="atividade-titulo" required />
+        </div>
+
+        <div class="form-group">
+          <label for="atividade-disciplina">Disciplina:</label>
+          <select id="atividade-disciplina" required>
+            <option value="">Selecione a disciplina</option>
+            <option value="matematica">Matemática</option>
+            <option value="portugues">Português</option>
+            <option value="computacao">Ciências da Computação</option>
+            <option value="historia">História</option>
+            <option value="ciencias">Ciências</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="atividade-dificuldade">Dificuldade:</label>
+          <select id="atividade-dificuldade" required>
+            <option value="">Selecione a dificuldade</option>
+            <option value="facil">Fácil</option>
+            <option value="medio">Médio</option>
+            <option value="dificil">Difícil</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="atividade-tempo">Tempo Estimado (minutos):</label>
+          <input type="number" id="atividade-tempo" min="5" max="120" required />
+        </div>
+
+        <div class="form-group">
+          <label for="atividade-descricao">Descrição:</label>
+          <textarea id="atividade-descricao" rows="4" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="fecharModal('modal-atividade')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Atividade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Entrevista -->
+  <div id="modal-entrevista" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-entrevista-titulo">Nova Pergunta</h3>
+        <span class="close" onclick="fecharModal('modal-entrevista')">&times;</span>
+      </div>
+      <form id="form-entrevista" onsubmit="salvarEntrevista(event)">
+        <div class="form-group">
+          <label for="entrevista-tipo">Tipo de Entrevista:</label>
+          <select id="entrevista-tipo" required>
+            <option value="">Selecione o tipo</option>
+            <option value="psicologica">Psicológica</option>
+            <option value="academica">Acadêmica</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entrevista-pergunta">Pergunta:</label>
+          <textarea id="entrevista-pergunta" rows="3" required placeholder="Digite a pergunta da entrevista..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="fecharModal('modal-entrevista')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Pergunta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificações -->
+  <div id="notificacao-docente" class="notificacao"></div>
+
+  <footer>
+    <p>&copy; 2025 Universidade Católica de Moçambique - Dashboard do Docente</p>
+  </footer>
+</body>
+</html>
